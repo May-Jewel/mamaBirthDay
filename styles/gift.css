@@ -1,0 +1,943 @@
+/* ==========================================================================
+   Blooming With Love — gift.css
+   The wrapped presents. The garden present opens to reveal the bouquet, and
+   a second present is unwrapped for the memory film once every flower note
+   has been read. The gift boxes themselves are pure HTML/CSS.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   The gift box
+   -------------------------------------------------------------------------- */
+
+.gift-box {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  z-index: 2;
+  width: min(46vw, 15rem);
+  aspect-ratio: 1.2 / 1;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 20px 24px rgba(120, 74, 90, 0.2));
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: -8%;
+  z-index: -1;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(120, 74, 90, 0.2), rgba(120, 74, 90, 0) 70%);
+}
+
+.gift-box__glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 0;
+  width: 160%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 221, 160, 0.5), rgba(255, 221, 160, 0) 64%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A warm shaft of light that climbs out of the box as the lid lifts. */
+.gift-box__beam {
+  position: absolute;
+  left: 50%;
+  bottom: 54%;
+  z-index: 0;
+  width: 56%;
+  height: 168%;
+  transform: translateX(-50%) scaleY(0.12) scaleX(0.55);
+  transform-origin: 50% 100%;
+  border-radius: 50% 50% 0 0 / 16% 16% 0 0;
+  background: linear-gradient(
+    to top,
+    rgba(255, 240, 205, 0.72),
+    rgba(255, 240, 205, 0.24) 46%,
+    rgba(255, 240, 205, 0)
+  );
+  filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Little stars that wake up around the present. */
+.gift-box__sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gift-box__sparkles::before,
+.gift-box__sparkles::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff8e8;
+  box-shadow:
+    -56px -6px 0 0 rgba(255, 248, 232, 0.95),
+    40px -32px 0 0 rgba(255, 240, 210, 0.9),
+    -30px -46px 0 0 rgba(255, 255, 255, 0.85),
+    58px 8px 0 0 rgba(255, 240, 210, 0.8),
+    10px -60px 0 0 rgba(255, 255, 255, 0.9),
+    -66px -36px 0 0 rgba(255, 240, 210, 0.7),
+    66px -54px 0 0 rgba(255, 255, 255, 0.75);
+  opacity: 0;
+  transform: scale(0.4);
+  animation: gift-twinkle 3.8s ease-in-out infinite;
+}
+
+.gift-box__sparkles::after {
+  top: 58%;
+  box-shadow:
+    -48px -14px 0 0 rgba(255, 248, 232, 0.85),
+    44px -8px 0 0 rgba(255, 240, 210, 0.8),
+    -20px 6px 0 0 rgba(255, 255, 255, 0.8),
+    34px -40px 0 0 rgba(255, 240, 210, 0.75),
+    -58px 10px 0 0 rgba(255, 255, 255, 0.7),
+    60px -26px 0 0 rgba(255, 248, 232, 0.7);
+  animation-delay: 1.4s;
+}
+
+@keyframes gift-twinkle {
+  0%,
+  30%,
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(0.35) rotate(0deg);
+  }
+  42% {
+    opacity: 0.95;
+    transform: scale(1) rotate(14deg);
+  }
+  58% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(-6deg);
+  }
+  66% {
+    opacity: 0.8;
+    transform: scale(0.95) rotate(4deg);
+  }
+}
+
+@keyframes gift-sheen {
+  0%,
+  52% {
+    opacity: 0;
+    transform: translateX(-85%) skewX(-10deg);
+  }
+  58% {
+    opacity: 0.9;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translateX(85%) skewX(-10deg);
+  }
+}
+
+@keyframes gift-lid-pop {
+  0% {
+    transform: none;
+  }
+  48% {
+    transform: translate(-17%, -96%) rotate(-30deg) scale(1.04);
+  }
+  74% {
+    transform: translate(-11%, -72%) rotate(-18deg) scale(1.02);
+  }
+  100% {
+    transform: translate(-13%, -84%) rotate(-23deg) scale(1.03);
+  }
+}
+
+@keyframes gift-bow-lift {
+  0% {
+    transform: translateX(-50%) rotate(0deg) scale(1);
+  }
+  42% {
+    transform: translateX(-50%) rotate(-12deg) scale(1.12);
+  }
+  100% {
+    transform: translateX(-50%) rotate(-7deg) scale(1.04);
+  }
+}
+
+@keyframes gift-beam-rise {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(0.1) scaleX(0.5);
+  }
+  28% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1) scaleX(1.35);
+  }
+}
+
+@keyframes gift-glow-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.75);
+  }
+}
+
+@keyframes gift-sparkle-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(6px);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7) translateY(-26px);
+  }
+}
+
+.gift-box__base {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: 64%;
+  overflow: hidden;
+  border-radius: 8px 8px 12px 12px;
+  background: linear-gradient(180deg, #f8dfe6, #e9b2c3 58%, #d08fa5);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.42),
+    inset -6px 0 12px -9px rgba(120, 74, 90, 0.4),
+    0 10px 20px -14px rgba(120, 74, 90, 0.5);
+}
+
+/* A slow ribbon of light keeps the paper looking alive. */
+.gift-box__base::after {
+  content: "";
+  position: absolute;
+  inset: -40% -70%;
+  z-index: 4;
+  background: linear-gradient(
+    104deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 60%
+  );
+  transform: translateX(-85%);
+  opacity: 0;
+  pointer-events: none;
+  animation: gift-sheen 5.6s ease-in-out infinite;
+}
+
+.gift-box__lid {
+  position: absolute;
+  left: -4%;
+  bottom: 60%;
+  z-index: 3;
+  width: 108%;
+  height: 27%;
+  transform-origin: 12% 100%;
+  border-radius: 9px 9px 5px 5px;
+  background: linear-gradient(180deg, #fcedf2, #f2c9d6 60%, #dda6ba);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 8px 14px -10px rgba(120, 74, 90, 0.4);
+}
+
+.gift-box__ribbon {
+  position: absolute;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.gift-box__ribbon--v {
+  left: 50%;
+  top: 0;
+  z-index: 2;
+  width: 18%;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #f8dfe7, #dda1b4 48%, #c47f98);
+}
+
+.gift-box__ribbon--h {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 34%;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #f8dfe7, #dda1b4 55%, #c47f98);
+}
+
+.gift-box__tag {
+  position: absolute;
+  left: 50%;
+  top: 13%;
+  z-index: 3;
+  padding: 0.18rem 0.5rem 0.22rem;
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 3px;
+  background: #fffcf7;
+  color: #8a5d6b;
+  font-family: var(--font-hand);
+  font-size: clamp(0.72rem, 1.7vw, 0.95rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 3px 7px -3px rgba(120, 74, 90, 0.45);
+}
+
+.gift-box__bow {
+  position: absolute;
+  left: 50%;
+  bottom: 78%;
+  width: 62%;
+  height: 58%;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+}
+
+.gift-box__loop {
+  position: absolute;
+  left: 1%;
+  bottom: 4%;
+  width: 46%;
+  height: 72%;
+  transform: rotate(-18deg);
+  border-radius: 60% 40% 55% 45% / 70% 65% 35% 30%;
+  background: linear-gradient(140deg, #f9e2e9, #e4a9bb 62%, #c9829a);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.42);
+}
+
+.gift-box__loop--right {
+  left: auto;
+  right: 1%;
+  transform: rotate(18deg);
+  background: linear-gradient(220deg, #f9e2e9, #e4a9bb 62%, #c9829a);
+}
+
+.gift-box__knot {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 32%, #fbe9ef, #dda1b4 58%, #bf7b93);
+  box-shadow: 0 2px 4px -2px rgba(120, 74, 90, 0.5);
+}
+
+.gift-box__burst {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.gift-box__burst span {
+  position: absolute;
+  left: 50%;
+  bottom: 58%;
+  width: 9px;
+  height: 13px;
+  border-radius: 60% 40% 55% 45% / 70% 65% 35% 30%;
+  background: linear-gradient(160deg, #fbeaf0, #e8b9c5 60%, #d99aae);
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive presents
+   -------------------------------------------------------------------------- */
+
+.gift-box--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.gift-box--interactive:disabled {
+  cursor: default;
+}
+
+.gift-box--interactive:focus-visible {
+  outline: 3px solid rgba(152, 100, 117, 0.5);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Scene 1: the garden present waits in the scene, then opens when tapped
+   -------------------------------------------------------------------------- */
+
+.gift-box--garden {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: min(46vw, 12.5rem);
+  margin: 0.1rem auto 0;
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 320ms var(--ease-gentle),
+    filter 320ms ease;
+}
+
+.gift-box--garden .gift-box__glow {
+  opacity: 0.32;
+  transform: translate(-50%, -50%) scale(0.78);
+  animation: gift-glow-breathe 5.4s ease-in-out infinite;
+}
+
+/* A slow, weightless bob invites a tap. The entrance is repeated here so the
+   float can share the element without losing the scene's staggered reveal. */
+.scene.scene--garden.is-active:not(.is-opening) .scene__inner > .gift-box--garden {
+  animation:
+    bloom-in 1s var(--ease-gentle) 0.33s backwards,
+    gift-float 5.2s ease-in-out 1.4s infinite;
+}
+
+@keyframes gift-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+.gift-box--garden:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.gift-box--garden:not(:disabled):active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.garden-present__hint {
+  margin: -0.15rem 0 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  line-height: 1.3;
+  color: rgba(152, 100, 117, 0.8);
+}
+
+/* The box takes a little breath, then pops its lid and lets the bouquet out. */
+.scene--garden.is-opening .gift-box--garden {
+  animation: gift-garden-open 1250ms var(--ease-gentle) forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__lid {
+  animation: gift-lid-pop 950ms cubic-bezier(0.2, 0.8, 0.25, 1.1) 0.16s forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__bow {
+  animation: gift-bow-lift 950ms var(--ease-gentle) 0.16s forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__glow {
+  animation: gift-glow-pop 1300ms ease 0.12s forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__beam {
+  animation: gift-beam-rise 1350ms ease-out 0.18s forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__sparkles::before,
+.scene--garden.is-opening .gift-box--garden .gift-box__sparkles::after {
+  animation: gift-sparkle-burst 1250ms ease-out 0.16s forwards;
+}
+
+.scene--garden.is-opening .gift-box--garden .gift-box__burst span {
+  animation: petal-burst 1300ms var(--ease-gentle) forwards;
+  animation-delay: calc(0.22s + var(--i, 0) * 38ms);
+}
+
+/* The bouquet rises out of the open box, not in front of it. */
+.scene--garden.is-opening .reveal {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 500ms ease 0.7s,
+    visibility 0s linear 0.7s;
+}
+
+.scene--garden.is-opening .bouquet {
+  animation: bouquet-rise 1500ms cubic-bezier(0.18, 0.9, 0.24, 1.06) 0.8s both;
+}
+
+.scene--garden.is-opening .bloom {
+  transition-delay: calc(1.35s + var(--d, 0.5s));
+}
+
+.scene--garden.is-opening .bouquet__buds {
+  transition-delay: 1.1s;
+}
+
+.scene--garden.is-opening .wrap-half--left,
+.scene--garden.is-opening .wrap-half--right {
+  transition-delay: 1.12s;
+}
+
+.scene--garden.is-opening .ribbon {
+  transition-delay: 1.1s;
+}
+
+.scene--garden.is-opening .bouquet__glow {
+  transition-delay: 1.3s;
+}
+
+.scene--garden.is-opening .bouquet__burst span {
+  animation-delay: calc(1.65s + var(--i, 0) * 70ms);
+}
+
+@keyframes gift-glow-breathe {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate(-50%, -50%) scale(0.74);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+@keyframes gift-garden-open {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  7% {
+    opacity: 1;
+    transform: rotate(-2.4deg) scale(1.015);
+  }
+  14% {
+    transform: rotate(2.4deg) scale(1.04);
+  }
+  21% {
+    transform: rotate(-1.4deg) scale(1.025);
+  }
+  28% {
+    transform: rotate(1deg) scale(1.035);
+  }
+  36% {
+    transform: rotate(0deg) scale(1.045);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.07);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px) scale(1.15);
+  }
+}
+
+@keyframes bouquet-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(64px) scale(0.82);
+  }
+  45% {
+    opacity: 1;
+  }
+  72% {
+    transform: translateY(-8px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scene 2: the film present CTA, locked until every note is read
+   -------------------------------------------------------------------------- */
+
+.film-present-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.film-present-cta__note {
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 2.5vw, 1.18rem);
+  line-height: 1.4;
+  color: rgba(152, 100, 117, 0.76);
+}
+
+.film-present-cta .gift-box {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: min(34vw, 8rem);
+  margin-top: 0.15rem;
+  transform: none;
+  opacity: 1;
+  transition:
+    transform var(--dur-ui) var(--ease-soft),
+    filter var(--dur-ui) var(--ease-soft),
+    opacity var(--dur-ui) var(--ease-soft);
+}
+
+.film-present-cta .gift-box__sparkles {
+  transform: scale(0.55);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.film-present-cta .gift-box:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.25) drop-shadow(0 14px 18px rgba(120, 74, 90, 0.14));
+}
+
+.film-present-cta .gift-box:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.03);
+}
+
+.film-present-cta .gift-box:not(:disabled):active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.film-present-cta.is-ready .gift-box {
+  opacity: 1;
+  filter: drop-shadow(0 18px 24px rgba(120, 74, 90, 0.26));
+  animation: present-ready 2.8s ease-in-out infinite;
+}
+
+.film-present-cta.is-ready .gift-box__sparkles {
+  opacity: 1;
+}
+
+.film-present-cta.is-ready .gift-box__glow {
+  opacity: 0.75;
+  transform: translate(-50%, -50%) scale(0.95);
+  transition: opacity 500ms ease, transform 700ms var(--ease-gentle);
+  animation: cta-glow-pulse 3.2s ease-in-out infinite;
+}
+
+.film-present-cta.is-ready .film-present-cta__note {
+  color: var(--rose-dark);
+}
+
+@keyframes present-ready {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes cta-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The film present overlay
+   -------------------------------------------------------------------------- */
+
+.film-present {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(1rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(1rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background:
+    radial-gradient(72% 55% at 50% 8%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0) 68%),
+    radial-gradient(55% 45% at 50% 100%, rgba(233, 216, 197, 0.38), rgba(233, 216, 197, 0) 72%),
+    var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 550ms ease,
+    visibility 0s linear 550ms;
+}
+
+.film-present.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.film-present.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 550ms ease,
+    visibility 0s linear 550ms;
+}
+
+.film-present__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.8vh, 0.95rem);
+  width: min(100%, 32rem);
+  margin: auto;
+  text-align: center;
+}
+
+.film-present__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.6vw + 0.4rem, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--rose-dark);
+}
+
+.film-present__stage {
+  position: relative;
+  width: min(58vw, 14rem);
+  aspect-ratio: 1.2 / 1;
+  margin: clamp(0.4rem, 2vh, 1rem) 0;
+}
+
+/* A soft halo blooms behind the present while it opens. */
+.film-present__stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 120%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.35);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 214, 0.9), rgba(255, 244, 214, 0) 66%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.film-present.is-opening .film-present__stage::before {
+  animation: film-halo 1900ms ease-out 0.15s forwards;
+}
+
+.film-present__stage .gift-box {
+  top: 50%;
+  z-index: 1;
+  width: 100%;
+  transform: translate(-50%, -46%) scale(0.92);
+  transition:
+    opacity 400ms ease,
+    transform 650ms var(--ease-gentle);
+}
+
+.film-present.is-open .film-present__stage .gift-box {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Once the film is ready, keep the box from popping back while the
+   overlay fades away. */
+.film-present.is-leaving .film-present__stage .gift-box {
+  opacity: 0;
+  transform: translate(-50%, -62%) scale(1.16);
+  transition: none;
+}
+
+.film-present.is-opening .film-present__stage .gift-box {
+  animation: film-gift-open 2400ms var(--ease-gentle) forwards;
+}
+
+.film-present.is-opening .gift-box__lid {
+  animation: gift-lid-pop 1000ms cubic-bezier(0.2, 0.8, 0.25, 1.1) 0.32s forwards;
+}
+
+.film-present.is-opening .gift-box__bow {
+  animation: gift-bow-lift 1000ms var(--ease-gentle) 0.32s forwards;
+}
+
+.film-present.is-opening .gift-box__glow {
+  animation: gift-glow-pop 1600ms ease 0.32s forwards;
+}
+
+.film-present.is-opening .gift-box__beam {
+  animation: gift-beam-rise 1700ms ease-out 0.36s forwards;
+}
+
+.film-present.is-opening .gift-box__sparkles::before,
+.film-present.is-opening .gift-box__sparkles::after {
+  animation: gift-sparkle-burst 1600ms ease-out 0.32s forwards;
+}
+
+.film-present.is-opening .gift-box__burst span {
+  animation: petal-burst 1600ms var(--ease-gentle) forwards;
+  animation-delay: calc(0.4s + var(--i, 0) * 50ms);
+}
+
+.film-present.is-opening .gift-box__base {
+  animation: gift-base-out 700ms ease 1.5s forwards;
+}
+
+.film-present__note {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  color: var(--ink-soft);
+}
+
+@keyframes film-halo {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+@keyframes gift-base-out {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+}
+
+@keyframes film-gift-open {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  7% {
+    transform: translate(-50%, -50%) rotate(-2.4deg) scale(1.015);
+  }
+  14% {
+    transform: translate(-50%, -50%) rotate(2.4deg) scale(1.04);
+  }
+  21% {
+    transform: translate(-50%, -50%) rotate(-1.4deg) scale(1.025);
+  }
+  28% {
+    transform: translate(-50%, -50%) rotate(1deg) scale(1.04);
+  }
+  36% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -53%) scale(1.07);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scale(1.16);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens + reduced motion
+   -------------------------------------------------------------------------- */
+
+@media (max-height: 720px) {
+  .film-present__stage {
+    width: min(46vw, 11rem);
+  }
+
+  .film-present__title {
+    font-size: clamp(1.8rem, 5vw + 0.4rem, 2.7rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-present,
+  .film-present.is-open,
+  .film-present.is-leaving,
+  .scene--garden.is-opening .gift-box--garden,
+  .film-present__stage .gift-box {
+    transition: none;
+  }
+
+  .scene--garden.is-opening .gift-box--garden,
+  .scene--garden.is-opening .gift-box--garden .gift-box__lid,
+  .scene--garden.is-opening .gift-box--garden .gift-box__glow,
+  .scene--garden.is-opening .gift-box--garden .gift-box__base,
+  .scene--garden.is-opening .gift-box--garden .gift-box__bow,
+  .scene--garden.is-opening .gift-box--garden .gift-box__beam,
+  .scene--garden.is-opening .gift-box--garden .gift-box__sparkles::before,
+  .scene--garden.is-opening .gift-box--garden .gift-box__sparkles::after,
+  .scene--garden.is-opening .bouquet,
+  .gift-box--garden .gift-box__glow,
+  .gift-box__base::after,
+  .gift-box__sparkles::before,
+  .gift-box__sparkles::after,
+  .film-present.is-opening .film-present__stage .gift-box,
+  .film-present.is-opening .film-present__stage::before,
+  .film-present.is-opening .gift-box__lid,
+  .film-present.is-opening .gift-box__bow,
+  .film-present.is-opening .gift-box__glow,
+  .film-present.is-opening .gift-box__beam,
+  .film-present.is-opening .gift-box__base,
+  .film-present.is-opening .gift-box__burst span,
+  .film-present.is-opening .gift-box__sparkles::before,
+  .film-present.is-opening .gift-box__sparkles::after,
+  .film-present-cta.is-ready .gift-box,
+  .film-present-cta.is-ready .gift-box__glow {
+    animation: none;
+  }
+}

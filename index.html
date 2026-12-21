@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blooming With Love — For Mom ♡</title>
+  <meta name="description" content="A little garden of flowers, memories and love, made especially for Mom.">
+  <meta name="theme-color" content="#FFF9F3">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFF9F3'/%3E%3Cpath d='M16 25c-5.5 0-9-3.8-9-8.4C7 12.3 10.4 9 16 9s9 3.3 9 7.6C25 21.2 21.5 25 16 25Z' fill='%23E8B9C5'/%3E%3Ccircle cx='16' cy='16.4' r='3.1' fill='%23D99AAE'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/karla-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles/main.css?v=11">
+  <link rel="stylesheet" href="styles/cake.css?v=13">
+  <link rel="stylesheet" href="styles/garden.css?v=10">
+  <link rel="stylesheet" href="styles/bouquet.css?v=10" />
+  <link rel="stylesheet" href="styles/gift.css?v=15">
+  <link rel="stylesheet" href="styles/memories.css?v=11">
+  <link rel="stylesheet" href="styles/animations.css?v=9">
+</head>
+<body data-scene="garden">
+  <!-- Shared artwork definitions. Referenced by the garden and the bouquet. -->
+  <svg class="svg-sprite" width="0" height="0" focusable="false" aria-hidden="true">
+    <defs>
+      <radialGradient id="gRose" cx="45%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#FDF4F6"/>
+        <stop offset=".4" stop-color="#F6D6DF"/>
+        <stop offset=".78" stop-color="#E7B0C2"/>
+        <stop offset="1" stop-color="#D18CA4"/>
+      </radialGradient>
+      <radialGradient id="gRoseDeep" cx="50%" cy="40%" r="65%">
+        <stop offset="0" stop-color="#F9E3E9"/>
+        <stop offset=".55" stop-color="#E5A9BD"/>
+        <stop offset="1" stop-color="#C57F98"/>
+      </radialGradient>
+      <radialGradient id="gPeony" cx="42%" cy="36%" r="72%">
+        <stop offset="0" stop-color="#FFF7F8"/>
+        <stop offset=".38" stop-color="#FBE6EC"/>
+        <stop offset=".72" stop-color="#F0C4D2"/>
+        <stop offset="1" stop-color="#DCA3B8"/>
+      </radialGradient>
+      <radialGradient id="gPeonyDeep" cx="50%" cy="45%" r="65%">
+        <stop offset="0" stop-color="#FADFE8"/>
+        <stop offset=".6" stop-color="#EDB9C9"/>
+        <stop offset="1" stop-color="#CE8CA3"/>
+      </radialGradient>
+      <linearGradient id="gTulip" x1=".2" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#F9E1E7"/>
+        <stop offset=".45" stop-color="#EFB9C9"/>
+        <stop offset="1" stop-color="#C87F99"/>
+      </linearGradient>
+      <linearGradient id="gTulipSide" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F3C7D4"/>
+        <stop offset="1" stop-color="#B8728B"/>
+      </linearGradient>
+      <linearGradient id="gLeaf" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#7E9474"/>
+        <stop offset=".55" stop-color="#A8B99B"/>
+        <stop offset="1" stop-color="#C3CFB6"/>
+      </linearGradient>
+      <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FFFDF8"/>
+        <stop offset=".5" stop-color="#F7EADC"/>
+        <stop offset="1" stop-color="#E8D4C0"/>
+      </linearGradient>
+      <linearGradient id="gPaperAlt" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FDF7EF"/>
+        <stop offset=".55" stop-color="#F2E2D2"/>
+        <stop offset="1" stop-color="#DFC8B3"/>
+      </linearGradient>
+      <linearGradient id="gRibbon" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F2CBD7"/>
+        <stop offset=".5" stop-color="#D99AAE"/>
+        <stop offset="1" stop-color="#B9728B"/>
+      </linearGradient>
+      <radialGradient id="gBud" cx="40%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#FBE8EE"/>
+        <stop offset=".55" stop-color="#EDB6C8"/>
+        <stop offset="1" stop-color="#CE88A1"/>
+      </radialGradient>
+      <radialGradient id="gBudPeony" cx="42%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#FFF6F8"/>
+        <stop offset=".55" stop-color="#F6D8E1"/>
+        <stop offset="1" stop-color="#DBA6B9"/>
+      </radialGradient>
+
+      <!-- Petal pointing up from its base at (0,0). -->
+      <path id="petal" d="M0 2 C -13 -9 -19 -27 -11 -42 C -6 -51 6 -51 11 -42 C 19 -27 13 -9 0 2 Z"/>
+      <path id="petal-wide" d="M0 2 C -17 -12 -22 -33 -11 -49 C -5 -58 5 -58 11 -49 C 22 -33 17 -12 0 2 Z"/>
+      <path id="bud-body" d="M0 2 C -13 -7 -17 -26 -6 -44 C -2 -50 2 -50 6 -44 C 17 -26 13 -7 0 2 Z"/>
+
+      <g id="leaf-shape">
+        <path d="M0 0 C -15 -20 -13 -46 0 -62 C 13 -46 15 -20 0 0 Z"/>
+        <path d="M0 -4 L0 -56" fill="none" stroke="#7E9474" stroke-width="1.1" stroke-linecap="round" opacity=".5"/>
+      </g>
+
+      <g id="bud">
+        <use href="#bud-body" fill="url(#gBud)"/>
+        <path d="M0 2 C -14 -2 -20 -15 -13 -24 C -7 -14 -3 -6 0 2 Z" fill="url(#gLeaf)" opacity=".85"/>
+        <path d="M0 2 C 14 -2 20 -15 13 -24 C 7 -14 3 -6 0 2 Z" fill="url(#gLeaf)" opacity=".7"/>
+        <path d="M0 -2 C -1 -14 0 -26 0 -38" fill="none" stroke="#C9849B" stroke-width="1" opacity=".35"/>
+      </g>
+
+      <g id="bud-tall">
+        <path d="M0 2 C -11 -8 -13 -32 0 -54 C 13 -32 11 -8 0 2 Z" fill="url(#gBud)"/>
+        <path d="M0 2 C -12 -2 -18 -14 -12 -22 C -6 -13 -2 -5 0 2 Z" fill="url(#gLeaf)" opacity=".8"/>
+        <path d="M0 2 C 12 -2 18 -14 12 -22 C 6 -13 2 -5 0 2 Z" fill="url(#gLeaf)" opacity=".65"/>
+      </g>
+
+      <g id="bloom-rose">
+        <g fill="url(#gRose)">
+          <use href="#petal" transform="rotate(-90) scale(1.02)"/>
+          <use href="#petal" transform="rotate(-54) scale(1.02)"/>
+          <use href="#petal" transform="rotate(-18) scale(1.02)"/>
+          <use href="#petal" transform="rotate(18) scale(1.02)"/>
+          <use href="#petal" transform="rotate(54) scale(1.02)"/>
+          <use href="#petal" transform="rotate(90) scale(1.02)"/>
+          <use href="#petal" transform="rotate(126) scale(1.02)"/>
+          <use href="#petal" transform="rotate(162) scale(1.02)"/>
+          <use href="#petal" transform="rotate(198) scale(1.02)"/>
+          <use href="#petal" transform="rotate(234) scale(1.02)"/>
+        </g>
+        <g fill="url(#gRoseDeep)">
+          <use href="#petal" transform="rotate(-72) scale(.72)"/>
+          <use href="#petal" transform="rotate(-27) scale(.72)"/>
+          <use href="#petal" transform="rotate(18) scale(.72)"/>
+          <use href="#petal" transform="rotate(63) scale(.72)"/>
+          <use href="#petal" transform="rotate(108) scale(.72)"/>
+          <use href="#petal" transform="rotate(153) scale(.72)"/>
+          <use href="#petal" transform="rotate(198) scale(.72)"/>
+          <use href="#petal" transform="rotate(243) scale(.72)"/>
+        </g>
+        <g fill="url(#gRose)" opacity=".92">
+          <use href="#petal" transform="rotate(-60) scale(.46)"/>
+          <use href="#petal" transform="rotate(0) scale(.46)"/>
+          <use href="#petal" transform="rotate(60) scale(.46)"/>
+          <use href="#petal" transform="rotate(120) scale(.46)"/>
+          <use href="#petal" transform="rotate(180) scale(.46)"/>
+          <use href="#petal" transform="rotate(240) scale(.46)"/>
+        </g>
+        <circle r="6" fill="#B9748D" opacity=".45"/>
+      </g>
+
+      <g id="bloom-peony">
+        <g fill="url(#gPeony)">
+          <use href="#petal-wide" transform="rotate(-90) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(-57) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(-24) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(9) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(42) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(75) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(108) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(141) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(174) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(207) scale(1.02)"/>
+          <use href="#petal-wide" transform="rotate(240) scale(1.02)"/>
+        </g>
+        <g fill="url(#gPeonyDeep)" opacity=".95">
+          <use href="#petal-wide" transform="rotate(-78) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(-33) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(12) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(57) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(102) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(147) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(192) scale(.8)"/>
+          <use href="#petal-wide" transform="rotate(237) scale(.8)"/>
+        </g>
+        <g fill="url(#gPeony)" opacity=".95">
+          <use href="#petal-wide" transform="rotate(-50) scale(.54)"/>
+          <use href="#petal-wide" transform="rotate(10) scale(.54)"/>
+          <use href="#petal-wide" transform="rotate(70) scale(.54)"/>
+          <use href="#petal-wide" transform="rotate(130) scale(.54)"/>
+          <use href="#petal-wide" transform="rotate(190) scale(.54)"/>
+          <use href="#petal-wide" transform="rotate(250) scale(.54)"/>
+        </g>
+        <circle r="4.5" fill="#CE8CA3" opacity=".5"/>
+      </g>
+
+      <g id="bloom-tulip">
+        <path d="M0 2 C -24 -6 -30 -46 0 -74 C 30 -46 24 -6 0 2 Z" fill="url(#gTulip)" opacity=".95"/>
+        <path d="M-2 2 C -34 -8 -38 -46 -16 -66 C -22 -40 -18 -16 -2 2 Z" fill="url(#gTulipSide)"/>
+        <path d="M2 2 C 34 -8 38 -46 16 -66 C 22 -40 18 -16 2 2 Z" fill="url(#gTulipSide)" opacity=".85"/>
+        <path d="M0 -4 C -6 -22 -6 -44 0 -60" fill="none" stroke="#B8728B" stroke-width="1.5" opacity=".35"/>
+      </g>
+
+      <g id="bloom-daisy">
+        <g fill="url(#gDaisy)">
+          <ellipse rx="10" ry="26" transform="rotate(0) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(30) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(60) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(90) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(120) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(150) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(180) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(210) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(240) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(270) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(300) translate(0 -18)"/>
+          <ellipse rx="10" ry="26" transform="rotate(330) translate(0 -18)"/>
+        </g>
+        <g fill="none" stroke="#ECDDDD" stroke-width=".8" opacity=".55">
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(15)"/>
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(75)"/>
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(135)"/>
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(195)"/>
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(255)"/>
+          <line x1="0" y1="-6" x2="0" y2="-38" transform="rotate(315)"/>
+        </g>
+        <circle r="13" fill="url(#gDaisyCenter)"/>
+        <circle r="10" fill="none" stroke="#D2A34A" stroke-width=".8" opacity=".5"/>
+        <g fill="#D79A2E" opacity=".45">
+          <circle cx="-3" cy="-3" r="1.1"/><circle cx="3" cy="-2" r="1"/><circle cx="0" cy="2" r="1.1"/>
+          <circle cx="-4" cy="3" r=".9"/><circle cx="4" cy="3" r=".9"/><circle cx="0" cy="-5" r=".8"/>
+        </g>
+      </g>
+
+      <g id="garden-sprig">
+        <path d="M70 318 C 62 250 66 160 74 30" fill="none" stroke="#8FA383" stroke-width="3" stroke-linecap="round"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(70 290) rotate(-58) scale(.72)"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(69 252) rotate(56) scale(.8)"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(68 212) rotate(-62) scale(.78)"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(70 170) rotate(58) scale(.72)"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(71 130) rotate(-56) scale(.62)"/>
+        <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(73 94) rotate(54) scale(.5)"/>
+        <circle cx="76" cy="26" r="7" fill="url(#gBud)"/>
+        <circle cx="63" cy="52" r="5.5" fill="url(#gBudPeony)"/>
+        <circle cx="85" cy="58" r="5" fill="url(#gBud)"/>
+      </g>
+
+      <g id="butterfly">
+        <path d="M0 0 C -18 -20 -40 -22 -44 -6 C -46 8 -26 14 -2 4 Z" fill="url(#gBud)" opacity=".9"/>
+        <path d="M0 0 C 18 -20 40 -22 44 -6 C 46 8 26 14 2 4 Z" fill="url(#gBud)" opacity=".75"/>
+        <path d="M0 2 C -12 10 -22 22 -16 30 C -8 36 -2 20 0 6 Z" fill="url(#gPeony)" opacity=".85"/>
+        <path d="M0 2 C 12 10 22 22 16 30 C 8 36 2 20 0 6 Z" fill="url(#gPeony)" opacity=".7"/>
+        <ellipse cx="0" cy="2" rx="3" ry="10" fill="#806A5B" opacity=".7"/>
+      </g>
+    </defs>
+  </svg>
+
+  <noscript>
+    <p class="noscript">This little garden needs JavaScript enabled to bloom. ♡</p>
+  </noscript>
+
+  <div class="app" id="app">
+    <p class="visually-hidden" id="live-region" role="status" aria-live="polite"></p>
+
+    <audio id="intro-applause" preload="auto" aria-hidden="true">
+      <source src="assets/music/applause.mp3" type="audio/mpeg" />
+      <source src="assets/music/applause.wav" type="audio/wav" />
+      <source src="assets/music/applause.m4a" type="audio/mp4" />
+    </audio>
+
+    <!-- Background music: starts when the garden present appears. Replace
+         assets/music/background.mp3 with your own song later (same filename). -->
+    <audio id="bg-music" preload="auto" loop aria-hidden="true">
+      <source src="assets/music/background.mp3" type="audio/mpeg" />
+      <source src="assets/music/background.m4a" type="audio/mp4" />
+    </audio>
+
+    <!-- Small pause/play control, visible once the background music starts. -->
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-controls="bg-music" aria-label="Play background music" hidden>
+      <svg class="music-toggle__icon music-toggle__icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <rect x="7" y="5" width="3.2" height="14" rx="1.1"></rect>
+        <rect x="13.8" y="5" width="3.2" height="14" rx="1.1"></rect>
+      </svg>
+      <svg class="music-toggle__icon music-toggle__icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M8 5.4v13.2L19 12z"></path>
+      </svg>
+    </button>
+
+    <!-- Opening moment: a birthday cake before the garden appears. -->
+    <section class="intro-cake" id="intro-cake" aria-label="A birthday cake for Mom">
+      <div class="intro-cake__inner">
+        <p class="eyebrow intro-cake__eyebrow">Happy Birthday, Mom</p>
+        <h1 class="intro-cake__title">Make a wish <span class="heart" aria-hidden="true">♡</span></h1>
+
+        <div class="cake" aria-hidden="true">
+          <span class="cake__glow"></span>
+          <span class="cake__wind">
+            <span></span><span></span><span></span>
+          </span>
+          <div class="cake__candles">
+            <span class="cake__candle cake__candle--1">
+              <span class="cake__wick"></span>
+              <span class="cake__flame"><span class="cake__flame-inner"></span></span>
+              <span class="cake__smoke"></span>
+            </span>
+            <span class="cake__candle cake__candle--2">
+              <span class="cake__wick"></span>
+              <span class="cake__flame"><span class="cake__flame-inner"></span></span>
+              <span class="cake__smoke"></span>
+            </span>
+            <span class="cake__candle cake__candle--3">
+              <span class="cake__wick"></span>
+              <span class="cake__flame"><span class="cake__flame-inner"></span></span>
+              <span class="cake__smoke"></span>
+            </span>
+          </div>
+
+          <div class="cake__tier cake__tier--top">
+            <span class="cake__icing cake__icing--top"></span>
+            <span class="cake__drips">
+              <span class="cake__drip" style="--dx:14%;--h:16px;--w:14px"></span>
+              <span class="cake__drip" style="--dx:32%;--h:22px;--w:12px"></span>
+              <span class="cake__drip" style="--dx:52%;--h:14px;--w:15px"></span>
+              <span class="cake__drip" style="--dx:72%;--h:20px;--w:13px"></span>
+            </span>
+            <span class="cake__dots">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <div class="cake__tier cake__tier--mid">
+            <span class="cake__icing cake__icing--mid"></span>
+            <span class="cake__drips">
+              <span class="cake__drip" style="--dx:10%;--h:18px;--w:15px"></span>
+              <span class="cake__drip" style="--dx:28%;--h:24px;--w:13px"></span>
+              <span class="cake__drip" style="--dx:46%;--h:16px;--w:16px"></span>
+              <span class="cake__drip" style="--dx:64%;--h:26px;--w:13px"></span>
+              <span class="cake__drip" style="--dx:82%;--h:18px;--w:14px"></span>
+            </span>
+            <span class="cake__dots">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <div class="cake__tier cake__tier--bottom">
+            <span class="cake__icing cake__icing--bottom"></span>
+            <span class="cake__drips">
+              <span class="cake__drip" style="--dx:8%;--h:20px;--w:16px"></span>
+              <span class="cake__drip" style="--dx:22%;--h:28px;--w:14px"></span>
+              <span class="cake__drip" style="--dx:38%;--h:18px;--w:17px"></span>
+              <span class="cake__drip" style="--dx:54%;--h:30px;--w:14px"></span>
+              <span class="cake__drip" style="--dx:70%;--h:20px;--w:16px"></span>
+              <span class="cake__drip" style="--dx:86%;--h:26px;--w:13px"></span>
+            </span>
+            <span class="cake__dots">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+
+          <div class="cake__plate">
+            <span class="cake__plate-top"></span>
+            <span class="cake__plate-base"></span>
+          </div>
+        </div>
+
+        <p class="intro-cake__note" id="intro-cake-note">Make a wish, then blow out the candles.</p>
+        <button class="btn btn--primary intro-cake__continue" type="button" id="intro-cake-blow">
+          Blow the candles <span class="heart" aria-hidden="true">♡</span>
+        </button>
+      </div>
+    </section>
+
+    <main id="main" aria-hidden="true" inert>
+
+      <!-- SCENE 1 — THE OPENING GARDEN -->
+      <section class="scene scene--garden is-active" id="scene-garden" data-scene="garden" aria-labelledby="garden-title">
+        <div class="garden" aria-hidden="true">
+          <!-- Background photo: put your image at assets/backgrounds/garden-bg.png (see assets/backgrounds/README.txt). -->
+          <div class="garden__photo" role="img" aria-label="A garden background photo"></div>
+          <span class="garden__wash garden__wash--top"></span>
+          <span class="garden__wash garden__wash--left"></span>
+          <span class="garden__wash garden__wash--right"></span>
+          <span class="garden__wash garden__wash--bottom"></span>
+
+
+
+          <div class="petals">
+            <span class="petal" style="--x:5%;  --size:10px; --dur:19s; --delay:-4s;  --o:.45"></span>
+            <span class="petal" style="--x:16%; --size:8px;  --dur:23s; --delay:-12s; --o:.35"></span>
+            <span class="petal" style="--x:28%; --size:12px; --dur:17s; --delay:-8s;  --o:.4"></span>
+            <span class="petal" style="--x:43%; --size:9px;  --dur:21s; --delay:-16s; --o:.32"></span>
+            <span class="petal" style="--x:57%; --size:11px; --dur:18s; --delay:-2s;  --o:.38"></span>
+            <span class="petal" style="--x:68%; --size:8px;  --dur:24s; --delay:-10s; --o:.4"></span>
+            <span class="petal" style="--x:79%; --size:12px; --dur:20s; --delay:-6s;  --o:.35"></span>
+            <span class="petal" style="--x:89%; --size:9px;  --dur:16s; --delay:-14s; --o:.45"></span>
+            <span class="petal" style="--x:96%; --size:7px;  --dur:22s; --delay:-18s; --o:.3"></span>
+          </div>
+
+          <svg class="garden__butterfly" viewBox="-50 -40 100 80"><use href="#butterfly"/></svg>
+        </div>
+
+        <div class="scene__inner">
+          <!--p class="eyebrow">A little garden, made for you</p-->
+          <h1 class="display" id="garden-title" data-scene-title>မေမေ့အတွက်<span class="heart" aria-hidden="true">♡</span></h1>
+          <div class="flourish" aria-hidden="true">
+            <span class="flourish__line"></span>
+            <span class="flourish__leaf"></span>
+            <span class="flourish__line"></span>
+          </div>
+          <p class="lede">
+            မေမေ့အတွက် ဘယ်တော့မှ မညှိုးမဲ့ ပန်းလေးတွေပေးချင်လို့ပါ။<br>
+            ဒီနေ့မှာ မေမေ့အတွက် အလှဆုံးပန်းလေးတွေကို လက်ဆောင်ပေးချင်ပါတယ်။<br>
+          </p>
+
+          <button class="gift-box gift-box--garden gift-box--interactive" type="button" data-open-flowers aria-label="Open your present">
+            <span class="gift-box__glow"></span>
+            <span class="gift-box__beam"></span>
+            <span class="gift-box__sparkles" aria-hidden="true"></span>
+            <span class="gift-box__burst">
+              <span style="--dx:-56px; --dy:-42px; --rot:-70deg; --i:0"></span>
+              <span style="--dx:-30px; --dy:-68px; --rot:-30deg; --i:1"></span>
+              <span style="--dx:2px;   --dy:-80px; --rot:10deg;  --i:2"></span>
+              <span style="--dx:34px;  --dy:-66px; --rot:50deg;  --i:3"></span>
+              <span style="--dx:60px;  --dy:-40px; --rot:90deg;  --i:4"></span>
+              <span style="--dx:-14px; --dy:-52px; --rot:-10deg; --i:5"></span>
+              <span style="--dx:16px;  --dy:-56px; --rot:30deg;  --i:6"></span>
+              <span style="--dx:-46px; --dy:-60px; --rot:-50deg; --i:7"></span>
+              <span style="--dx:48px;  --dy:-58px; --rot:70deg;  --i:8"></span>
+              <span style="--dx:-8px;  --dy:-94px; --rot:-20deg; --i:9"></span>
+              <span style="--dx:24px;  --dy:-86px; --rot:40deg;  --i:10"></span>
+              <span style="--dx:-40px; --dy:-80px; --rot:-90deg; --i:11"></span>
+            </span>
+            <span class="gift-box__base">
+              <span class="gift-box__ribbon gift-box__ribbon--v"></span>
+              <span class="gift-box__tag">For Mom</span>
+            </span>
+            <span class="gift-box__lid">
+              <span class="gift-box__ribbon gift-box__ribbon--h"></span>
+              <span class="gift-box__bow">
+                <span class="gift-box__loop"></span>
+                <span class="gift-box__loop gift-box__loop--right"></span>
+                <span class="gift-box__knot"></span>
+              </span>
+            </span>
+          </button>
+          <p class="garden-present__hint">Tap the present to unwrap your bouquet <span aria-hidden="true">♡</span></p>
+        </div>
+
+        <!-- The bouquet appears from the gift box once it has been opened. -->
+        <div class="reveal" aria-hidden="true">
+          <span class="reveal__haze"></span>
+
+          <div class="bouquet">
+            <div class="bouquet__glow" aria-hidden="true"></div>
+            <div class="bouquet__burst" aria-hidden="true">
+              <span style="--dx:-58px; --dy:-92px; --rot:-130deg; --i:0"></span>
+              <span style="--dx:-30px; --dy:-112px; --rot:-70deg;  --i:1"></span>
+              <span style="--dx:2px;   --dy:-100px; --rot:20deg;   --i:2"></span>
+              <span style="--dx:34px;  --dy:-108px; --rot:80deg;   --i:3"></span>
+              <span style="--dx:60px;  --dy:-84px;  --rot:140deg;  --i:4"></span>
+              <span style="--dx:-14px; --dy:-126px; --rot:-30deg;  --i:5"></span>
+              <span style="--dx:18px;  --dy:-128px; --rot:60deg;   --i:6"></span>
+            </div>
+
+            <!--
+              Replace this image with your own bouquet photo/frame.
+              File: assets/bouquet/test.png  (transparent PNG recommended). test.jpg also works.
+              Recommended: portrait PNG with transparent background, around 900x1100px.
+            -->
+            <img class="bouquet__photo" src="assets/bouquet/test.png" alt="A bouquet of flowers for Mom" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src='assets/bouquet/test.jpg';}else{this.hidden=true;var svg=this.parentNode.querySelector('.bouquet__art');if(svg){svg.style.display='block';}}" />
+
+            <svg class="bouquet__art" viewBox="0 0 420 520" role="img" style="display:none"
+                 aria-label="A bouquet wrapped in soft cream paper and tied with a pink ribbon, its blooms still closed.">
+              <ellipse cx="210" cy="504" rx="112" ry="11" fill="rgba(152,100,117,.12)"/>
+
+              <g class="bouquet__stems" fill="none" stroke="#93A98A" stroke-linecap="round">
+                <path d="M206 424 C 196 452 186 480 178 506" stroke-width="4.5"/>
+                <path d="M210 424 C 206 456 204 484 203 512" stroke-width="5"/>
+                <path d="M214 424 C 222 452 234 480 244 504" stroke-width="4.5"/>
+                <path d="M208 424 C 198 448 184 466 168 480" stroke-width="3.5"/>
+                <path d="M216 424 C 230 448 248 462 264 474" stroke-width="3.5"/>
+              </g>
+
+              <g class="bouquet__leaves">
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(126 268) rotate(-48) scale(.9)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(296 262) rotate(48) scale(.88)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(112 214) rotate(-72) scale(.8)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(310 206) rotate(68) scale(.78)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(168 102) rotate(-24) scale(.62)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(258 96) rotate(22) scale(.6)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(98 298) rotate(-36) scale(.7)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(324 296) rotate(36) scale(.68)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(184 474) rotate(-24) scale(.4)"/>
+                <use href="#leaf-shape" fill="url(#gLeaf)" transform="translate(236 466) rotate(22) scale(.38)"/>
+              </g>
+
+              <g class="wrap">
+                <g class="wrap-half wrap-half--left">
+                  <path d="M210 240 C 174 242 138 250 106 262 C 126 316 166 384 206 432 L 210 432 Z" fill="url(#gPaper)"/>
+                  <path d="M210 240 C 178 250 146 262 118 276 C 142 324 174 380 206 430" fill="none" stroke="#C6A98F" stroke-width="1" opacity=".32"/>
+                  <path d="M188 262 C 176 318 182 376 200 426" fill="none" stroke="#C6A98F" stroke-width="1" opacity=".22"/>
+                </g>
+                <g class="wrap-half wrap-half--right">
+                  <path d="M210 240 C 246 242 282 250 314 262 C 294 316 254 384 214 432 L 210 432 Z" fill="url(#gPaperAlt)"/>
+                  <path d="M210 240 C 242 250 274 262 302 276 C 278 324 246 380 214 430" fill="none" stroke="#C6A98F" stroke-width="1" opacity=".3"/>
+                  <path d="M232 262 C 244 318 238 376 220 426" fill="none" stroke="#C6A98F" stroke-width="1" opacity=".2"/>
+                </g>
+              </g>
+
+              <g class="bouquet__buds">
+                <use href="#bud" transform="translate(210 152) scale(1)"/>
+                <use href="#bud" transform="translate(138 206) rotate(-12) scale(.92)"/>
+                <use href="#bud-tall" transform="translate(286 200) rotate(12) scale(1.05)"/>
+                <use href="#bud" transform="translate(158 110) rotate(-8) scale(.8)"/>
+                <use href="#bud-tall" transform="translate(264 112) rotate(10) scale(.82)"/>
+                <use href="#bud" transform="translate(148 258) rotate(-18) scale(.7)"/>
+                <use href="#bud" transform="translate(276 256) rotate(16) scale(.72)"/>
+              </g>
+
+              <g class="bouquet__blooms">
+                <g transform="translate(210 155) scale(1.06)">
+                  <g class="bloom" style="--d:.42s"><use href="#bloom-rose"/></g>
+                </g>
+                <g transform="translate(136 210) rotate(-8) scale(.88)">
+                  <g class="bloom" style="--d:.54s"><use href="#bloom-rose"/></g>
+                </g>
+                <g transform="translate(288 202) rotate(8) scale(1)">
+                  <g class="bloom" style="--d:.5s"><use href="#bloom-tulip"/></g>
+                </g>
+                <g transform="translate(158 108) rotate(-6) scale(.8)">
+                  <g class="bloom" style="--d:.66s"><use href="#bloom-peony"/></g>
+                </g>
+                <g transform="translate(264 112) rotate(8) scale(.78)">
+                  <g class="bloom" style="--d:.72s"><use href="#bloom-peony"/></g>
+                </g>
+                <g transform="translate(146 262) rotate(-12) scale(.62)">
+                  <g class="bloom" style="--d:.8s"><use href="#bloom-rose"/></g>
+                </g>
+                <g transform="translate(278 258) rotate(10) scale(.62)">
+                  <g class="bloom" style="--d:.86s"><use href="#bloom-tulip"/></g>
+                </g>
+              </g>
+
+              <g transform="translate(210 424)">
+                <g class="ribbon">
+                  <path d="M-4 2 C -16 22 -26 34 -34 52" fill="none" stroke="url(#gRibbon)" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M4 2 C 14 24 24 36 30 54" fill="none" stroke="url(#gRibbon)" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M0 0 C -8 -24 -44 -30 -42 -8 C -40 12 -10 10 0 0 Z" fill="url(#gRibbon)"/>
+                  <path d="M0 0 C 8 -24 44 -30 42 -8 C 40 12 10 10 0 0 Z" fill="url(#gRibbon)"/>
+                  <circle r="7" fill="#C9849B"/>
+                  <path d="M-6 -2 C -2 -8 2 -8 6 -2" fill="none" stroke="#B9748D" stroke-width="1.4" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2 — THE INTERACTIVE BOUQUET -->
+      <section class="scene scene--bouquet" id="scene-bouquet" data-scene="bouquet" aria-labelledby="bouquet-title" aria-hidden="true" inert>
+        <div class="scene__inner">
+          <p class="eyebrow">The bouquet</p>
+          <h2 class="title" id="bouquet-title" data-scene-title>Pick a flower, Mom <span class="heart" aria-hidden="true">♡</span></h2>
+          <p class="lede">ပန်းပွင့်တိုင်းမှာ မေမေ့အတွက် စာလေးတွေပါတယ်။</p>
+
+          <div class="bouquet-layout">
+            <div class="bouquet-stage" id="bouquet-stage">
+              <p class="bouquet-stage__hint" id="bouquet-hint">Tap a flower to read its note, then close it to pick another.</p>
+              <div class="bouquet-canvas" id="bouquet-canvas" aria-label="A bouquet of flowers. Each flower holds a message." role="group">
+                <!-- Same bouquet image as the garden reveal. Replace assets/bouquet/test.png to change it. -->
+                <img class="bouquet-canvas__photo" src="assets/bouquet/test.png" alt="A bouquet of flowers for Mom" onerror="if(this.dataset.fallback!=='1'){this.dataset.fallback='1';this.src='assets/bouquet/test.jpg';}" />
+                <!-- Flower hotspot buttons are injected by scripts/flowers.js -->
+              </div>
+              <p class="bouquet-progress" id="bouquet-progress" aria-live="polite">
+                <span class="bouquet-progress__count"><span id="bouquet-count">0</span> of <span id="bouquet-total">10</span> notes opened</span>
+              </p>
+            </div>
+
+            <!-- The note floats over the bouquet. Close it with the ✕ to pick the next flower. -->
+            <div class="message-card" id="message-card" role="dialog" aria-modal="true" aria-labelledby="message-card-title" aria-hidden="true" inert>
+              <span class="message-card__scrim" id="message-card-scrim" aria-hidden="true"></span>
+              <div class="message-card__paper">
+                <button class="message-card__close" type="button" id="message-card-close" aria-label="Close this note">
+                  <span aria-hidden="true">×</span>
+                </button>
+                <p class="message-card__eyebrow" id="message-card-type">A little note</p>
+                <h3 class="message-card__title" id="message-card-title">A note for you</h3>
+                <p class="message-card__body" id="message-card-body"></p>
+                <p class="message-card__sign">with love <span aria-hidden="true">♡</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="film-present-cta" id="film-present-cta">
+            <p class="film-present-cta__note" id="film-present-note" aria-live="polite">
+              A little film is wrapped for you. Open every note to unwrap it.
+            </p>
+            <button class="gift-box gift-box--cta gift-box--interactive" type="button" id="film-present-open" disabled aria-label="Open the film present" aria-describedby="film-present-note">
+              <span class="gift-box__glow"></span>
+              <span class="gift-box__beam"></span>
+              <span class="gift-box__sparkles" aria-hidden="true"></span>
+              <span class="gift-box__base">
+                <span class="gift-box__ribbon gift-box__ribbon--v"></span>
+                <span class="gift-box__tag">Film</span>
+              </span>
+              <span class="gift-box__lid">
+                <span class="gift-box__ribbon gift-box__ribbon--h"></span>
+                <span class="gift-box__bow">
+                  <span class="gift-box__loop"></span>
+                  <span class="gift-box__loop gift-box__loop--right"></span>
+                  <span class="gift-box__knot"></span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3 — THE MEMORY FILM -->
+      <section class="scene scene--memories" id="scene-memories" data-scene="memories" aria-labelledby="memories-title" aria-hidden="true" inert>
+        <div class="scene__inner">
+          <p class="eyebrow">The memory film</p>
+          <h2 class="title" id="memories-title" data-scene-title>Some of my favourite memories begin with you.</h2>
+
+          <div class="film" aria-label="Memory film slideshow">
+            <div class="film__frame">
+              <div class="film__mat">
+                <div class="film__photo-wrap">
+                  <img class="film__photo is-active" id="film-photo-a" src="assets/photos/memory-1.jpg" alt="A placeholder memory photo" loading="lazy" decoding="async" />
+                  <img class="film__photo" id="film-photo-b" src="" alt="" loading="lazy" decoding="async" />
+                  <div class="film__grain" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="film__caption-wrap">
+                <p class="film__part" id="film-part">The beginning</p>
+                <p class="film__caption" id="film-caption">A placeholder memory — replace this with a real photo and caption.</p>
+              </div>
+            </div>
+
+            <div class="film__controls">
+              <button class="btn btn--small film__nav" type="button" id="film-prev" aria-label="Previous memory">
+                <span aria-hidden="true">←</span> <span class="film__btn-label">Previous</span>
+              </button>
+              <!-- div class="film__center">
+                <p class="film__counter" aria-live="polite"><span id="film-index">1</span> / <span id="film-total">6</span></p>
+                <button class="btn btn--small film__play" type="button" id="film-play" aria-pressed="false">Play film</button>
+              </div -->
+              <button class="btn btn--small film__nav" type="button" id="film-next" aria-label="Next memory">
+                <span class="film__btn-label">Next</span> <span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="film__dots" id="film-dots" aria-label="Memory positions">
+              <!-- dots injected by scripts/memories.js -->
+            </div>
+          </div>
+
+          <!-- <p class="film__note">Replace test frames with your real photos in <span class="film__note-code">assets/photos/</span> and captions in <span class="film__note-code">scripts/memories.js</span>.</p> -->
+
+          <button class="btn" type="button" data-goto="garden">Start again <span aria-hidden="true">♡</span></button>
+          <!-- <button class="btn" type="button" data-goto="letter">One last thing <span aria-hidden="true">♡</span></button> -->
+        </div>
+      </section>
+
+    
+
+    </main>
+
+    <!-- The second present: opened only after every flower note has been read. -->
+    <div class="film-present" id="film-present" role="dialog" aria-modal="true" aria-labelledby="film-present-title" aria-hidden="true" inert>
+      <div class="film-present__inner">
+        <p class="eyebrow">One more present</p>
+        <h2 class="film-present__title" id="film-present-title" tabindex="-1">
+          A memory film for you <span class="heart" aria-hidden="true">♡</span>
+        </h2>
+
+        <div class="film-present__stage">
+          <div class="gift-box gift-box--film" aria-hidden="true">
+            <span class="gift-box__glow"></span>
+            <span class="gift-box__beam"></span>
+            <span class="gift-box__sparkles" aria-hidden="true"></span>
+            <span class="gift-box__burst">
+              <span style="--dx:-56px; --dy:-82px; --rot:-70deg; --i:0"></span>
+              <span style="--dx:-30px; --dy:-102px; --rot:-30deg; --i:1"></span>
+              <span style="--dx:2px;   --dy:-116px; --rot:10deg;  --i:2"></span>
+              <span style="--dx:34px;  --dy:-104px; --rot:50deg;  --i:3"></span>
+              <span style="--dx:60px;  --dy:-78px;  --rot:90deg;  --i:4"></span>
+              <span style="--dx:-14px; --dy:-94px;  --rot:-10deg; --i:5"></span>
+              <span style="--dx:16px;  --dy:-98px;  --rot:30deg;  --i:6"></span>
+              <span style="--dx:-46px; --dy:-92px;  --rot:-50deg; --i:7"></span>
+              <span style="--dx:48px;  --dy:-90px;  --rot:70deg;  --i:8"></span>
+              <span style="--dx:-8px;  --dy:-124px; --rot:-20deg; --i:9"></span>
+              <span style="--dx:24px;  --dy:-118px; --rot:40deg;  --i:10"></span>
+              <span style="--dx:-40px; --dy:-112px; --rot:-90deg; --i:11"></span>
+            </span>
+            <span class="gift-box__base">
+              <span class="gift-box__ribbon gift-box__ribbon--v"></span>
+              <span class="gift-box__tag">For Mom</span>
+            </span>
+            <span class="gift-box__lid">
+              <span class="gift-box__ribbon gift-box__ribbon--h"></span>
+              <span class="gift-box__bow">
+                <span class="gift-box__loop"></span>
+                <span class="gift-box__loop gift-box__loop--right"></span>
+                <span class="gift-box__knot"></span>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <p class="film-present__note" id="film-present-status" aria-live="polite">Unwrapping…</p>
+      </div>
+    </div>
+
+    <!-- Temporary scene switcher for testing the foundation. Removed once the real flow is complete. -->
+    <!--nav class="scene-nav" aria-label="Scene navigation (development only)" data-dev-only aria-hidden="true" inert>
+      <button type="button" data-goto="garden" data-dev-nav-button aria-label="Opening garden">
+        <span class="scene-nav__label">Opening garden</span>
+      </button>
+      <button type="button" data-goto="bouquet" data-dev-nav-button aria-label="Bouquet">
+        <span class="scene-nav__label">Bouquet</span>
+      </button>
+      <button type="button" data-goto="memories" data-dev-nav-button aria-label="Memory film">
+        <span class="scene-nav__label">Memory film</span>
+      </button>
+      <button type="button" data-goto="letter" data-dev-nav-button aria-label="Final letter">
+        <span class="scene-nav__label">Final letter</span>
+      </button>
+    </nav-->
+  </div>
+
+  <script src="scripts/transitions.js?v=9" defer></script>
+  <script src="scripts/flowers.js?v=11" defer></script>
+  <script src="scripts/memories.js?v=10" defer></script>
+  <script src="scripts/main.js?v=16" defer></script>
+  <script src="scripts/music.js?v=1" defer></script>
+</body>
+</html>

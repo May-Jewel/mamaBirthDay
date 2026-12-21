@@ -1,0 +1,222 @@
+/* ==========================================================================
+   Blooming With Love — memories.css
+   Scene 3: the vintage memory film — a warm polaroid-style slideshow.
+   ========================================================================== */
+
+.scene--memories {
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(255, 253, 249, 0.9), rgba(255, 253, 249, 0) 70%),
+    radial-gradient(60% 50% at 50% 110%, rgba(233, 216, 197, 0.5), rgba(233, 216, 197, 0) 70%),
+    linear-gradient(180deg, #FBF7F2 0%, #F5EDE4 100%);
+}
+
+.scene--memories .scene__inner {
+  max-width: 52rem;
+  gap: clamp(0.7rem, 1.8vh, 1.1rem);
+}
+
+.scene--memories .title {
+  max-width: 22ch;
+  font-size: var(--step-3);
+  font-style: italic;
+}
+
+.film {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.film__frame {
+  padding: clamp(0.7rem, 2vw, 1rem) clamp(0.7rem, 2vw, 1rem) 0.6rem;
+  background: #FFFDF9;
+  border-radius: 4px;
+  box-shadow:
+    0 26px 56px -32px rgba(90, 60, 50, 0.5),
+    0 2px 0 rgba(255, 255, 255, 0.8) inset;
+  transform: rotate(-1.2deg);
+}
+
+.film__mat {
+  position: relative;
+  background: #EAE2D8;
+  padding: 0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.film__photo-wrap {
+  position: relative;
+  /* Each photo supplies its own shape (see scripts/memories.js). */
+  aspect-ratio: var(--film-ratio, 4 / 3);
+  overflow: hidden;
+  background: #DDD2C6;
+  transition: aspect-ratio 600ms var(--ease-gentle);
+}
+
+.film__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Never crop a memory: the frame already matches the photo's ratio. */
+  object-fit: contain;
+  display: block;
+  opacity: 0;
+  transform: scale(1.01);
+  transition: opacity 700ms ease, transform 1200ms ease;
+  filter: sepia(0.12) saturate(0.88) contrast(0.98) brightness(0.99);
+}
+
+.film__photo.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.film__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: multiply;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(90,60,40,0.06) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90,60,40,0.03) 0 1px, transparent 1px 4px);
+}
+
+.film__caption-wrap {
+  padding: 0.8rem 0.4rem 0.35rem;
+  min-height: 4.8rem;
+  text-align: center;
+}
+
+.film__part {
+  margin: 0 0 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(120, 86, 72, 0.7);
+}
+
+.film__caption {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  line-height: 1.45;
+  color: #6A5048;
+  min-height: 2.4em;
+  transition: opacity 350ms ease;
+}
+
+.film__caption.is-changing {
+  opacity: 0;
+}
+
+.film__controls {
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.film__nav {
+  flex: 1 1 0;
+  width: 9.5rem;
+  max-width: 10rem;
+  min-width: 0;
+}
+
+.film__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.film__counter {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(90, 58, 69, 0.72);
+  letter-spacing: 0.06em;
+}
+
+.film__play {
+  min-width: 7.2rem;
+}
+
+.film__dots {
+  margin-top: 0.7rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.film__dot {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.film__dot::before {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0.42rem;
+  height: 0.42rem;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: rgba(152, 100, 117, 0.3);
+  transition: width 220ms var(--ease-soft), background-color 220ms ease;
+}
+
+.film__dot:hover::before { background: rgba(152, 100, 117, 0.55); }
+.film__dot[aria-current="true"]::before { width: 1.1rem; background: var(--rose); }
+.film__dot:focus-visible { outline-offset: 1px; }
+
+.film__note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(90, 58, 69, 0.6);
+  max-width: 34rem;
+}
+
+.film__note-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+
+@media (max-width: 640px) {
+  .film__controls {
+    gap: 0.6rem;
+  }
+  .film__nav {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .film__btn-label { display: none; }
+  .film__nav { min-width: 3.25rem; }
+}
+
+@media (max-height: 740px) {
+  .film { width: min(100%, 34rem); }
+  .film__caption-wrap { min-height: 4.1rem; padding-top: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film__photo-wrap { transition: none; }
+  .film__photo { transition: opacity 0.01ms linear; transform: none !important; }
+  .film__caption { transition: none; }
+}

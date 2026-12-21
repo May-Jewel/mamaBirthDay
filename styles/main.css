@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Blooming With Love — main.css
+   Global design tokens, typography, reset, scene shell and shared UI.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Local fonts (bundled — the site works fully offline)
+   -------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Karla";
+  src: url("../assets/fonts/karla-latin.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("../assets/fonts/caveat-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --------------------------------------------------------------------------
+   Design tokens
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* Palette — from the PROJECT_GUIDE */
+  --cream: #FFF9F3;
+  --blush: #F8E5E9;
+  --dusty-pink: #E8B9C5;
+  --rose: #D99AAE;
+  --rose-dark: #986475;
+  --sage: #A8B99B;
+  --white: #FFFFFF;
+  --beige: #E9D8C5;
+  --brown: #806A5B;
+
+  /* Derived tones */
+  --ink: #4B343C;
+  --ink-soft: #7C646B;
+  --paper: #FFFCF8;
+  --line: rgba(152, 100, 117, 0.16);
+  --line-strong: rgba(152, 100, 117, 0.28);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Karla", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+
+  --step--1: clamp(0.8rem, 0.77rem + 0.14vw, 0.9rem);
+  --step-0: clamp(1rem, 0.96rem + 0.22vw, 1.09rem);
+  --step-1: clamp(1.15rem, 1.06rem + 0.44vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.26rem + 0.92vw, 1.9rem);
+  --step-3: clamp(1.85rem, 1.5rem + 1.7vw, 2.7rem);
+  --step-4: clamp(2.25rem, 1.6rem + 3.1vw, 4rem);
+  --step-5: clamp(2.9rem, 1.7rem + 5.4vw, 6.5rem);
+
+  /* Motion */
+  --ease-gentle: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-scene: 900ms;
+  --dur-ui: 320ms;
+
+  /* Space & shape */
+  --edge: clamp(1.15rem, 5vw, 3.5rem);
+  --radius-stage: clamp(20px, 4vw, 40px);
+  --shadow-soft: 0 22px 60px -30px rgba(120, 74, 90, 0.5);
+  --shadow-lift: 0 18px 34px -22px rgba(120, 74, 90, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.6;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(120% 85% at 50% -15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(85% 70% at 102% 104%, rgba(232, 185, 197, 0.22), rgba(232, 185, 197, 0) 68%),
+    radial-gradient(75% 65% at -4% 100%, rgba(168, 185, 155, 0.18), rgba(168, 185, 155, 0) 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Paper grain over everything, kept very quiet. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgba(217, 154, 174, 0.28);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Programmatic focus on scene titles should not draw a ring. */
+[data-scene-title]:focus {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Typography helpers
+   -------------------------------------------------------------------------- */
+
+.display,
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.005em;
+  color: var(--rose-dark);
+  text-wrap: balance;
+}
+
+.display {
+  font-size: var(--step-5);
+}
+
+.title {
+  font-size: var(--step-4);
+}
+
+.eyebrow {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.lede {
+  max-width: 44ch;
+font-size: var(--step-0);
+line-height: 1.9;
+color: #334155;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-size: var(--step-2);
+  line-height: 1.4;
+  color: var(--rose-dark);
+}
+
+.heart {
+  font-family: var(--font-display);
+  font-style: normal;
+  color: var(--rose);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared artwork definitions stay in the document but out of layout. */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--rose-dark);
+  background: var(--cream);
+  z-index: 100;
+}
+
+/* --------------------------------------------------------------------------
+   Scene shell
+   -------------------------------------------------------------------------- */
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  padding:
+    max(var(--edge), env(safe-area-inset-top))
+    max(var(--edge), env(safe-area-inset-right))
+    calc(var(--edge) + 3.25rem)
+    max(var(--edge), env(safe-area-inset-left));
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-scene) var(--ease-gentle),
+    transform var(--dur-scene) var(--ease-gentle),
+    visibility 0s linear var(--dur-scene);
+}
+
+.scene.is-active {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.scene__inner {
+  width: 100%;
+  max-width: 60rem;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.6vh, 1.75rem);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 3rem;
+  padding: 0.8em 1.7em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.82);
+  color: var(--rose-dark);
+  font-size: var(--step-0);
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -22px rgba(120, 74, 90, 0.7);
+  transition:
+    transform var(--dur-ui) var(--ease-soft),
+    box-shadow var(--dur-ui) var(--ease-soft),
+    background-color var(--dur-ui) var(--ease-soft);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.btn:disabled {
+  cursor: default;
+}
+
+.btn--primary {
+  border-color: rgba(152, 100, 117, 0.24);
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #F9E3E9, var(--dusty-pink));
+  color: #6F4351;
+  box-shadow:
+    0 20px 40px -26px rgba(152, 100, 117, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn--primary:hover {
+  box-shadow:
+    0 26px 46px -24px rgba(152, 100, 117, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   Placeholder stage (replaced by real bouquet / film / letter artwork)
+   -------------------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 30rem);
+  min-height: clamp(190px, 28svh, 320px);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-stage);
+  background:
+    radial-gradient(80% 70% at 50% 30%, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0) 70%),
+    rgba(248, 229, 233, 0.28);
+  box-shadow: inset 0 0 70px rgba(232, 185, 197, 0.14);
+}
+
+.stage__note {
+  transform: rotate(-1.6deg);
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 3.6vw, 1.45rem);
+  color: rgba(152, 100, 117, 0.62);
+}
+
+/* --------------------------------------------------------------------------
+   Temporary development scene switcher
+   -------------------------------------------------------------------------- */
+
+.scene-nav {
+  position: fixed;
+  left: 50%;
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.25rem 0.3rem;
+  transform: translateX(-50%);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.78);
+  box-shadow: 0 16px 34px -26px rgba(120, 74, 90, 0.8);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.scene-nav button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene-nav button::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: rgba(152, 100, 117, 0.35);
+  transition:
+    width var(--dur-ui) var(--ease-soft),
+    background-color var(--dur-ui) var(--ease-soft);
+}
+
+.scene-nav button:hover::before {
+  background: rgba(152, 100, 117, 0.6);
+}
+
+.scene-nav button[aria-current="true"]::before {
+  width: 1.3rem;
+  background: var(--rose);
+}
+
+.scene-nav button:focus-visible {
+  outline-offset: 2px;
+}
+
+.scene-nav__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Background music toggle (top-right, appears once the music starts)
+   -------------------------------------------------------------------------- */
+
+.music-toggle {
+  position: fixed;
+  top: max(0.9rem, env(safe-area-inset-top));
+  right: max(0.9rem, env(safe-area-inset-right));
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.82);
+  color: var(--rose-dark);
+  cursor: pointer;
+  box-shadow: 0 14px 30px -22px rgba(120, 74, 90, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  animation: music-toggle-in 520ms var(--ease-gentle) both;
+  transition:
+    transform var(--dur-ui) var(--ease-soft),
+    background-color var(--dur-ui) var(--ease-soft),
+    box-shadow var(--dur-ui) var(--ease-soft);
+}
+
+.music-toggle[hidden] {
+  display: none;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(255, 252, 248, 0.95);
+  box-shadow: 0 18px 34px -20px rgba(120, 74, 90, 0.8);
+}
+
+.music-toggle:active {
+  transform: scale(0.95);
+}
+
+.music-toggle:focus-visible {
+  outline-offset: 3px;
+}
+
+.music-toggle__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.music-toggle__icon--play {
+  display: none;
+}
+
+.music-toggle[aria-pressed="true"] .music-toggle__icon--pause {
+  display: block;
+}
+
+.music-toggle[aria-pressed="false"] .music-toggle__icon--play {
+  display: block;
+}
+
+.music-toggle[aria-pressed="true"] .music-toggle__icon--play,
+.music-toggle[aria-pressed="false"] .music-toggle__icon--pause {
+  display: none;
+}
+
+@keyframes music-toggle-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .scene {
+    padding-bottom: calc(var(--edge) + 4rem);
+  }
+
+  .btn {
+    padding: 0.85em 1.5em;
+  }
+}
+
+/* Short screens (small phones, landscape) keep the whole scene in view. */
+@media (max-height: 700px) {
+  .scene__inner {
+    gap: clamp(0.55rem, 1.5vh, 0.95rem);
+  }
+
+  .stage {
+    min-height: 8.5rem;
+  }
+
+  .scene--letter .stage--letter {
+    min-height: 8.5rem;
+  }
+
+  .scene--bouquet .stage--bouquet {
+    min-height: 7.25rem;
+  }
+
+  .scene--bouquet .title {
+    font-size: clamp(1.85rem, 7.6vw + 0.3rem, 2.6rem);
+  }
+
+  .display {
+    font-size: clamp(2.4rem, 9vw + 0.6rem, 3.3rem);
+  }
+
+  .lede {
+    line-height: 1.6;
+  }
+}
+
+/* Very short viewports (small phones in portrait, phones in landscape). */
+@media (max-height: 620px) {
+  .scene__inner {
+    gap: 0.4rem;
+  }
+
+  .scene--letter .stage--letter {
+    min-height: 7.25rem;
+  }
+}

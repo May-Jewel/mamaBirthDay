@@ -1,0 +1,453 @@
+/* ==========================================================================
+   Blooming With Love — bouquet.css
+   Scene 2: the interactive bouquet — clickable flowers and a
+   handwritten note card that floats over the bouquet until it is closed.
+   Flowers are absolutely positioned over a shared SVG bouquet base
+   (paper, ribbon, stems, leaves).
+   ========================================================================== */
+
+.scene--bouquet {
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0) 68%),
+    radial-gradient(45% 40% at 6% 96%, rgba(168, 185, 155, 0.18), rgba(168, 185, 155, 0) 70%),
+    radial-gradient(45% 40% at 96% 92%, rgba(232, 185, 197, 0.18), rgba(232, 185, 197, 0) 70%),
+    radial-gradient(60% 45% at 50% 100%, rgba(233, 216, 197, 0.28), rgba(233, 216, 197, 0) 72%);
+}
+
+.scene--bouquet .scene__inner {
+  max-width: 68rem;
+  gap: clamp(0.7rem, 1.8vh, 1.1rem);
+}
+
+.bouquet-layout {
+  position: relative;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+}
+
+.bouquet-stage {
+  width: 100%;
+  min-width: 0;
+}
+
+.bouquet-stage__hint {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 2.8vw, 1.3rem);
+  color: rgba(152, 100, 117, 0.72);
+}
+
+.bouquet-canvas {
+  position: relative;
+  width: min(100%, 38rem);
+  margin-inline: auto;
+  aspect-ratio: 420 / 520;
+  isolation: isolate;
+}
+
+.bouquet-canvas__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bouquet-canvas__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 14px 24px rgba(120, 74, 90, 0.14));
+}
+
+/* --------------------------------------------------------------------------
+   Flowers
+   -------------------------------------------------------------------------- */
+
+.flower {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: var(--z, 2);
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--s, 1));
+  transform-origin: 50% 62%;
+  transition:
+    transform 320ms var(--ease-gentle),
+    filter 320ms ease,
+    opacity 320ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Hotspot mode: invisible clickable areas over the shared bouquet photo. */
+.flower--hotspot {
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.0), rgba(255,255,255,0.0));
+  box-shadow: none;
+}
+
+.flower--hotspot:hover,
+.flower--hotspot:focus-visible {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 246, 242, 0.28), rgba(255, 246, 242, 0.02) 70%);
+  box-shadow: 0 0 0 2px rgba(255, 248, 244, 0.35);
+}
+
+.flower__name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 6px);
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 251, 247, 0.96);
+  border: 1px solid rgba(152, 100, 117, 0.16);
+  color: #6f4f5a;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 20px -16px rgba(120, 74, 90, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 220ms var(--ease-gentle);
+}
+
+.flower:hover .flower__name,
+.flower:focus-visible .flower__name,
+.flower.is-selected .flower__name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.flower:hover {
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(calc(var(--s, 1) * 1.06)) translateY(-2px);
+}
+
+.flower:active {
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(calc(var(--s, 1) * 0.98));
+}
+
+/* Keep hotspot hit areas locked to the artwork. Hover/active scaling would
+   move the tappable pixels slightly off the petals and make a mouse behave
+   differently from a finger. */
+.flower--hotspot:hover,
+.flower--hotspot:active {
+  transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(var(--s, 1));
+}
+
+.flower:focus-visible {
+  outline: 3px solid rgba(152, 100, 117, 0.55);
+  outline-offset: 4px;
+}
+
+/* Selection: chosen flower lifts, others soften slightly. */
+.bouquet-canvas.has-selection .flower:not(.is-selected) {
+  opacity: 0.72;
+}
+
+.bouquet-canvas.has-selection .flower:not(.is-selected):hover {
+  opacity: 0.95;
+}
+
+.flower.is-selected {
+  z-index: 20;
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(calc(var(--rot, 0deg) * 0.25)) scale(calc(var(--s, 1) * 1.1)) translateY(-4px);
+}
+
+.flower.is-selected.flower--hotspot {
+  background: radial-gradient(circle at 50% 45%, rgba(255, 238, 228, 0.42), rgba(255, 238, 228, 0.04) 72%);
+  box-shadow: 0 0 0 2px rgba(232, 185, 197, 0.45), 0 10px 24px -16px rgba(120, 74, 90, 0.45);
+}
+
+.flower__opened-mark {
+  position: absolute;
+  top: 10%;
+  right: 12%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF6D6, #F2C06A 70%);
+  box-shadow: 0 0 0 2px rgba(255, 252, 248, 0.9);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 300ms ease, transform 300ms var(--ease-gentle);
+  pointer-events: none;
+}
+
+.flower.is-opened .flower__opened-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   Message card — a note that floats over the bouquet
+   -------------------------------------------------------------------------- */
+
+.message-card {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 1.4rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 320ms ease, visibility 0s linear 320ms;
+}
+
+.message-card.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 320ms ease, visibility 0s;
+}
+
+.message-card__scrim {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-stage);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 250, 246, 0.5), rgba(120, 74, 90, 0.28) 78%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.message-card__paper {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 27rem);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.5rem, 3.4vw, 2rem) clamp(1.2rem, 3vw, 1.9rem) clamp(1.1rem, 2.6vw, 1.5rem);
+  border: 1px solid rgba(152, 100, 117, 0.16);
+  border-radius: 6px 14px 10px 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(255, 248, 242, 0.97)),
+    repeating-linear-gradient(180deg, transparent 0 1.85rem, rgba(152, 100, 117, 0.055) 1.85rem calc(1.85rem + 1px));
+  box-shadow:
+    0 30px 60px -26px rgba(120, 74, 90, 0.55),
+    0 2px 0 rgba(255, 255, 255, 0.8) inset;
+  text-align: left;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(152, 100, 117, 0.35) transparent;
+}
+
+.message-card__paper::before {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  left: 0.9rem;
+  width: 2.2rem;
+  height: 0.8rem;
+  background: rgba(232, 185, 197, 0.28);
+  border-radius: 2px;
+  transform: rotate(-4deg);
+}
+
+.message-card__close {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgba(152, 100, 117, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.94);
+  color: #8a5d6b;
+  font-family: var(--font-body);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -12px rgba(120, 74, 90, 0.6);
+  transition: transform 240ms var(--ease-gentle), background-color 200ms ease, color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.message-card__close:hover {
+  background: var(--blush);
+  color: #6F4351;
+  transform: rotate(90deg);
+}
+
+.message-card__close:active {
+  transform: rotate(90deg) scale(0.94);
+}
+
+.message-card__close:focus-visible {
+  outline: 3px solid rgba(152, 100, 117, 0.5);
+  outline-offset: 2px;
+}
+
+.message-card__eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(152, 100, 117, 0.72);
+}
+
+.message-card__title {
+  margin: 0;
+  padding-right: 3.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 400;
+  color: #6F4351;
+}
+
+.message-card__body {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.35rem, 3.2vw, 1.8rem);
+  line-height: 1.55;
+  color: #6E4F59;
+  min-height: 4.2em;
+}
+
+.message-card__sign {
+  margin: 1rem 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  color: rgba(152, 100, 117, 0.78);
+}
+
+.btn--small {
+  padding: 0.6em 1.1em;
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+}
+
+.message-card.is-open .message-card__paper {
+  animation: note-in 420ms var(--ease-gentle);
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Progress + CTA
+   -------------------------------------------------------------------------- */
+
+.bouquet-progress {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  color: rgba(90, 58, 69, 0.72);
+}
+
+.bouquet-progress__count {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 252, 248, 0.72);
+  border: 1px solid rgba(152, 100, 117, 0.12);
+}
+
+.butterfly-cta {
+  gap: 0.65rem;
+  margin-top: 0.15rem;
+  padding-inline: 1.2em 1.4em;
+}
+
+.butterfly-cta__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 500ms var(--ease-gentle);
+}
+
+.butterfly-cta:hover .butterfly-cta__icon {
+  transform: translate(4px, -4px) rotate(8deg);
+}
+
+.butterfly-cta__label {
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .bouquet-layout {
+    max-width: 38rem;
+  }
+
+  .message-card__paper {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .bouquet-canvas {
+    width: min(100%, 30rem);
+  }
+
+  .message-card__body {
+    min-height: 3.2em;
+  }
+}
+
+/* Keep the CTA above the fixed dev scene-nav when scrolled into view. */
+.scene--bouquet .scene__inner {
+  padding-bottom: calc(2.75rem + env(safe-area-inset-bottom));
+}
+
+@media (max-height: 740px) and (min-width: 901px) {
+  .scene--bouquet .scene__inner {
+    gap: 0.5rem;
+  }
+
+  .bouquet-canvas {
+    width: min(100%, 29rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-card,
+  .message-card.is-open {
+    transition: none;
+  }
+
+  .message-card.is-open .message-card__paper {
+    animation: none;
+  }
+
+  .message-card__close,
+  .butterfly-cta__icon {
+    transition: none;
+  }
+}
